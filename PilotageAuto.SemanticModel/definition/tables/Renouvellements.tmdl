@@ -1,0 +1,84 @@
+table 'Renouvellements'
+
+	column 'Mois échéance'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Mois échéance
+
+	column 'id_canal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column 'id_formule'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_formule
+
+	column 'id_age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_age
+
+	column 'id_energie'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_energie
+
+	column 'id_region'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column 'Hausse tarif'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Hausse tarif
+
+	column 'Résilié'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Résilié
+
+	column 'Ordre tranche'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ordre tranche
+
+	column 'Tranche de hausse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tranche de hausse
+		sortByColumn: 'Ordre tranche'
+
+	partition 'Renouvellements' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\fait_renouvellements.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"mois", type date}, {"id_canal", Int64.Type}, {"id_formule", Int64.Type}, {"id_age", Int64.Type}, {"id_energie", Int64.Type}, {"id_region", Int64.Type}, {"hausse_tarif", type number}, {"resilie", Int64.Type}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"mois", "Mois échéance"}, {"hausse_tarif", "Hausse tarif"}, {"resilie", "Résilié"}}),
+				    Ordre = Table.AddColumn(Renomme, "Ordre tranche", each if [Hausse tarif] < 0.02 then 1 else if [Hausse tarif] < 0.05 then 2 else if [Hausse tarif] < 0.08 then 3 else if [Hausse tarif] < 0.12 then 4 else 5, Int64.Type),
+				    Final = Table.AddColumn(Ordre, "Tranche de hausse", each {"moins de 2 %", "2 à 5 %", "5 à 8 %", "8 à 12 %", "12 % et plus"}{[Ordre tranche] - 1}, type text)
+				in
+				    Final
+

@@ -1,0 +1,67 @@
+table 'Résiliations'
+
+	column 'Date résiliation'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date résiliation
+
+	column 'id_canal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column 'id_formule'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_formule
+
+	column 'id_age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_age
+
+	column 'id_energie'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_energie
+
+	column 'id_region'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column 'Ancienneté (mois)'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Ancienneté (mois)
+
+	column 'Motif'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Motif
+
+	partition 'Résiliations' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\fait_resiliations.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"date", type date}, {"id_canal", Int64.Type}, {"id_formule", Int64.Type}, {"id_age", Int64.Type}, {"id_energie", Int64.Type}, {"id_region", Int64.Type}, {"anciennete_mois", Int64.Type}, {"motif", type text}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"date", "Date résiliation"}, {"anciennete_mois", "Ancienneté (mois)"}, {"motif", "Motif"}})
+				in
+				    Renomme
+

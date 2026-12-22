@@ -1,0 +1,21 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table '_Mesures'
+ref table 'Calendrier'
+ref table 'Canal'
+ref table 'Formule'
+ref table 'Conducteur'
+ref table 'Énergie'
+ref table 'Région'
+ref table 'Nature sinistre'
+ref table 'Portefeuille'
+ref table 'Devis'
+ref table 'Sinistres'
+ref table 'Résiliations'
+ref table 'Renouvellements'
+ref table 'Objectifs'

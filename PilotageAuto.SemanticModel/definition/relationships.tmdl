@@ -1,0 +1,132 @@
+relationship rel01
+	fromColumn: 'Devis'.'Date devis'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel02
+	fromColumn: 'Devis'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel03
+	fromColumn: 'Devis'.'id_formule'
+	toColumn: 'Formule'.'id_formule'
+
+relationship rel04
+	fromColumn: 'Devis'.'id_age'
+	toColumn: 'Conducteur'.'id_age'
+
+relationship rel05
+	fromColumn: 'Devis'.'id_energie'
+	toColumn: 'Énergie'.'id_energie'
+
+relationship rel06
+	fromColumn: 'Devis'.'id_region'
+	toColumn: 'Région'.'id_region'
+
+relationship rel07
+	fromColumn: 'Portefeuille'.'Mois'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel08
+	fromColumn: 'Portefeuille'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel09
+	fromColumn: 'Portefeuille'.'id_formule'
+	toColumn: 'Formule'.'id_formule'
+
+relationship rel10
+	fromColumn: 'Portefeuille'.'id_age'
+	toColumn: 'Conducteur'.'id_age'
+
+relationship rel11
+	fromColumn: 'Portefeuille'.'id_energie'
+	toColumn: 'Énergie'.'id_energie'
+
+relationship rel12
+	fromColumn: 'Portefeuille'.'id_region'
+	toColumn: 'Région'.'id_region'
+
+relationship rel13
+	fromColumn: 'Sinistres'.'Date survenance'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel14
+	fromColumn: 'Sinistres'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel15
+	fromColumn: 'Sinistres'.'id_formule'
+	toColumn: 'Formule'.'id_formule'
+
+relationship rel16
+	fromColumn: 'Sinistres'.'id_age'
+	toColumn: 'Conducteur'.'id_age'
+
+relationship rel17
+	fromColumn: 'Sinistres'.'id_energie'
+	toColumn: 'Énergie'.'id_energie'
+
+relationship rel18
+	fromColumn: 'Sinistres'.'id_region'
+	toColumn: 'Région'.'id_region'
+
+relationship rel19
+	fromColumn: 'Résiliations'.'Date résiliation'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel20
+	fromColumn: 'Résiliations'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel21
+	fromColumn: 'Résiliations'.'id_formule'
+	toColumn: 'Formule'.'id_formule'
+
+relationship rel22
+	fromColumn: 'Résiliations'.'id_age'
+	toColumn: 'Conducteur'.'id_age'
+
+relationship rel23
+	fromColumn: 'Résiliations'.'id_energie'
+	toColumn: 'Énergie'.'id_energie'
+
+relationship rel24
+	fromColumn: 'Résiliations'.'id_region'
+	toColumn: 'Région'.'id_region'
+
+relationship rel25
+	fromColumn: 'Renouvellements'.'Mois échéance'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel26
+	fromColumn: 'Renouvellements'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel27
+	fromColumn: 'Renouvellements'.'id_formule'
+	toColumn: 'Formule'.'id_formule'
+
+relationship rel28
+	fromColumn: 'Renouvellements'.'id_age'
+	toColumn: 'Conducteur'.'id_age'
+
+relationship rel29
+	fromColumn: 'Renouvellements'.'id_energie'
+	toColumn: 'Énergie'.'id_energie'
+
+relationship rel30
+	fromColumn: 'Renouvellements'.'id_region'
+	toColumn: 'Région'.'id_region'
+
+relationship rel31
+	fromColumn: 'Objectifs'.'Mois'
+	toColumn: 'Calendrier'.'Date'
+
+relationship rel32
+	fromColumn: 'Objectifs'.'id_canal'
+	toColumn: 'Canal'.'id_canal'
+
+relationship rel33
+	fromColumn: 'Sinistres'.'id_nature'
+	toColumn: 'Nature sinistre'.'id_nature'
+

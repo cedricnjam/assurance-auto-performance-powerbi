@@ -1,0 +1,96 @@
+table 'Sinistres'
+
+	column 'id_sinistre'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_sinistre
+
+	column 'Date survenance'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date survenance
+
+	column 'id_canal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column 'id_formule'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_formule
+
+	column 'id_age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_age
+
+	column 'id_energie'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_energie
+
+	column 'id_region'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column 'id_nature'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_nature
+
+	column 'Montant réglé'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Montant réglé
+
+	column 'Provision'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Provision
+
+	column 'Charge'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Charge
+
+	column 'Statut'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Statut
+
+	partition 'Sinistres' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\fait_sinistres.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"id_sinistre", Int64.Type}, {"date", type date}, {"id_canal", Int64.Type}, {"id_formule", Int64.Type}, {"id_age", Int64.Type}, {"id_energie", Int64.Type}, {"id_region", Int64.Type}, {"id_nature", Int64.Type}, {"montant_regle", type number}, {"provision", type number}, {"charge", type number}, {"statut", type text}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"date", "Date survenance"}, {"montant_regle", "Montant réglé"}, {"provision", "Provision"}, {"charge", "Charge"}, {"statut", "Statut"}})
+				in
+				    Renomme
+

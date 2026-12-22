@@ -1,0 +1,63 @@
+table Calendrier
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Année'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Année
+
+	column 'Trimestre'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column 'MoisNum'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MoisNum
+
+	column 'Mois'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mois
+		sortByColumn: 'MoisNum'
+
+	column 'Début mois'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Début mois
+
+	column 'Début trimestre'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Début trimestre
+
+	partition 'Calendrier' = m
+		mode: import
+		source =
+				let
+				    Debut = #date(2024, 1, 1),
+				    Fin = #date(2026, 11, 30),
+				    Liste = List.Dates(Debut, Duration.Days(Fin - Debut) + 1, #duration(1, 0, 0, 0)),
+				    T0 = Table.FromList(Liste, Splitter.SplitByNothing(), type table [Date = date]),
+				    T1 = Table.AddColumn(T0, "Année", each Date.Year([Date]), Int64.Type),
+				    T2 = Table.AddColumn(T1, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    T3 = Table.AddColumn(T2, "MoisNum", each Date.Month([Date]), Int64.Type),
+				    T4 = Table.AddColumn(T3, "Mois", each {"janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."}{Date.Month([Date]) - 1}, type text),
+				    T5 = Table.AddColumn(T4, "Début mois", each Date.StartOfMonth([Date]), type date),
+				    T6 = Table.AddColumn(T5, "Début trimestre", each Date.StartOfQuarter([Date]), type date)
+				in
+				    T6
+

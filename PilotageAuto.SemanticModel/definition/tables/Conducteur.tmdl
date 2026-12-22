@@ -1,0 +1,26 @@
+table 'Conducteur'
+
+	column 'id_age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_age
+
+	column 'Tranche d''âge'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tranche d'âge
+		sortByColumn: 'id_age'
+
+	partition 'Conducteur' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\dim_age.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"id_age", Int64.Type}, {"tranche_age", type text}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"tranche_age", "Tranche d'âge"}})
+				in
+				    Renomme
+

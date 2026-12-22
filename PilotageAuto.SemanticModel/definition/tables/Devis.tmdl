@@ -1,0 +1,69 @@
+table 'Devis'
+
+	column 'Date devis'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date devis
+
+	column 'id_canal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column 'id_formule'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_formule
+
+	column 'id_age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_age
+
+	column 'id_energie'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_energie
+
+	column 'id_region'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column 'Prime proposée'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Prime proposée
+
+	column 'Souscrit'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Souscrit
+
+	partition 'Devis' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\fait_devis.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"date", type date}, {"id_canal", Int64.Type}, {"id_formule", Int64.Type}, {"id_age", Int64.Type}, {"id_energie", Int64.Type}, {"id_region", Int64.Type}, {"prime_proposee", type number}, {"souscrit", Int64.Type}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"date", "Date devis"}, {"prime_proposee", "Prime proposée"}, {"souscrit", "Souscrit"}})
+				in
+				    Renomme
+

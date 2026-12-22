@@ -1,0 +1,26 @@
+table 'Énergie'
+
+	column 'id_energie'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_energie
+
+	column 'Énergie'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Énergie
+		sortByColumn: 'id_energie'
+
+	partition 'Énergie' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "\dim_energie.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"id_energie", Int64.Type}, {"energie", type text}}, "en-US"),
+				    Renomme = Table.RenameColumns(Types, {{"energie", "Énergie"}})
+				in
+				    Renomme
+

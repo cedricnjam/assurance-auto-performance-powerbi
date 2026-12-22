@@ -1,0 +1,3 @@
+expression DossierDonnees = "C:\PilotageAuto\donnees" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
